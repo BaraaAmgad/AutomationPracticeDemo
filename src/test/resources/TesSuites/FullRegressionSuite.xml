@@ -1,0 +1,49 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="Full Regression Suite" verbose="1">
+    <test name="Positive Login Tests">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="com.practiceautomation.test.login.LoginTests">
+                <methods>
+                    <include name="testLogin"></include>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Incorrect Username Test">
+        <parameter name="username" value="incorrectUser"/>
+        <parameter name="password" value="Password123"/>
+        <parameter name="ExpectedError" value="Your username is invalid!"/>
+        <classes>
+            <class name="com.practiceautomation.test.login.LoginTests">
+                <methods>
+                    <include name="negativeLoginTest"/>
+                </methods>
+            </class>
+
+        </classes>
+    </test>
+    <test name="Incorrect Password Test">
+        <parameter name="username" value="student"/>
+        <parameter name="password" value="incorrectPassword"/>
+        <parameter name="ExpectedError" value="Your password is invalid!"/>
+
+        <classes>
+            <class name="com.practiceautomation.test.login.LoginTests">
+                <methods>
+                    <include name="negativeLoginTest"/>
+                </methods>
+            </class>
+
+        </classes>
+    </test>
+    <test name="Exceptions Test">
+        <parameter name="browser" value="chrome"/>
+     <classes>
+        <class  name="com.practiceautomation.test.exception.ExceptionTests"></class>
+
+     </classes>
+    </test>
+</suite>
